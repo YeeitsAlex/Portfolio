@@ -1,9 +1,19 @@
 {
   "experience": [
     {
+      "title": "Software Engineer III",
+      "employer": "Walmart Global Tech",
+      "dates": "November 2024 – Present"
+    },
+    {
+      "title": "Software Engineer",
+      "employer": "Walmart Global Tech",
+      "dates": "August 2023 – Present"
+    },
+    {
       "title": "Software Engineer",
       "employer": "Stream Engine",
-      "dates": "January 2021 – Present",
+      "dates": "January 2021 – August 2023",
       "highlights": [
         "Designed client and customer facing single-page web applications from end-to-end using React (Next.js) and TypeScript",
         "Identified defects and provided solutions with user experience to product managers and UI designers, improving customer interaction rate by 50%",

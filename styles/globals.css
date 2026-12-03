@@ -196,16 +196,19 @@ button:focus-visible {
 }
 
 .contact-details a,
+.resume-link,
 .social-links a {
   color: var(--blue);
 }
 
-.contact-details a {
+.contact-details a,
+.resume-link {
   text-decoration: underline;
   text-underline-offset: 0.15em;
 }
 
 .contact-details a:hover,
+.resume-link:hover,
 .social-links a:hover {
   color: var(--red);
 }

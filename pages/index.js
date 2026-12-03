@@ -24,7 +24,7 @@ const profile = {
     "@id": `${siteUrl}#alexander-yee`,
     name: "Alexander Yee",
     url: siteUrl,
-    jobTitle: "Software Engineer",
+    jobTitle: portfolio.experience[0].title,
     image: socialImage,
     sameAs: [githubUrl, linkedInUrl],
   },
@@ -85,6 +85,12 @@ export default function Home() {
             I&apos;m an enthusiastic software engineer who loves creating pixel
             perfect user interfaces for web and mobile applications.
           </p>
+          <a
+            className="resume-link"
+            href="https://drive.google.com/file/d/15wxftaF5E8uDG2u3sid4O1tvwPS5SXnR/view?usp=sharing"
+          >
+            View resume (PDF)
+          </a>
           <div className="social-links">
             <a href={githubUrl} aria-label="Alexander Yee on GitHub">
               <FaGithub aria-hidden="true" />
@@ -98,7 +104,7 @@ export default function Home() {
         <section id="experience" aria-labelledby="experience-heading" tabIndex={-1}>
           <h2 id="experience-heading">Experience</h2>
           {portfolio.experience.map(({ title, employer, dates, highlights }) => (
-            <article key={employer}>
+            <article key={`${employer}:${title}:${dates}`}>
               <div className="experience-heading">
                 <div>
                   <h3>{title}</h3>
@@ -106,7 +112,7 @@ export default function Home() {
                 </div>
                 <p className="dates">{dates}</p>
               </div>
-              <Highlights items={highlights} />
+              {highlights?.length > 0 && <Highlights items={highlights} />}
               {employer === "MyCampusMate" && (
                 <div className="experience-actions">
                   <ProjectDialog
