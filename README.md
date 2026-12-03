@@ -13,4 +13,4 @@ npm run dev
 
 Open <http://localhost:3000>. Run `npm run build` to create a production build and `npm start` to serve it locally.
 
-Experience, projects, and skills are in `content/portfolio.json`. If the production domain changes, update the canonical URL in `pages/index.js`, `public/robots.txt`, and `public/sitemap.xml`.
+Experience and skills are in `content/portfolio.json`. If the production domain changes, update the canonical URL in `pages/index.js`, `public/robots.txt`, and `public/sitemap.xml`.

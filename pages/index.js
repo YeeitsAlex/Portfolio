@@ -1,6 +1,5 @@
-import { Badge, Button } from "@chakra-ui/react";
 import Head from "next/head";
-import { FaGithub, FaLinkedin, FaRegImages, FaYoutube } from "react-icons/fa";
+import { FaGithub, FaLinkedin, FaRegImages } from "react-icons/fa";
 import PortfolioNav from "../components/PortfolioNav";
 import { ProjectDialog, ScreenshotGallery } from "../components/ProjectDialog";
 import portfolio from "../content/portfolio.json";
@@ -11,7 +10,7 @@ const linkedInUrl = "https://www.linkedin.com/in/yee-alexander/";
 const email = "yee.alexander1@gmail.com";
 const title = "Alexander Yee | Software Engineer Portfolio";
 const description =
-  "Alexander Yee is a software engineer in San Jose, California. Explore his front-end and mobile development experience, projects, and technical skills.";
+  "Alexander Yee is a software engineer in San Jose, California. Explore his front-end and mobile development experience and technical skills.";
 const socialImage = `${siteUrl}assets/HeadshotPicture.png`;
 
 const profile = {
@@ -25,20 +24,11 @@ const profile = {
     "@id": `${siteUrl}#alexander-yee`,
     name: "Alexander Yee",
     url: siteUrl,
-    jobTitle: "Software Engineer",
+    jobTitle: portfolio.experience[0].title,
     image: socialImage,
     sameAs: [githubUrl, linkedInUrl],
   },
 };
-
-const ucrScreenshots = [
-  ["UCR Life Guide registration", "/assets/ulg/RegistrationPage.png", 295, 640],
-  ["UCR Life Guide login", "/assets/ulg/LoginPage.png", 295, 640],
-  ["UCR Life Guide home screen", "/assets/ulg/HomeScreen.png", 295, 640],
-  ["UCR Life Guide parking screen", "/assets/ulg/ParkingScreen.png", 295, 640],
-  ["UCR Life Guide post screen", "/assets/ulg/PostScreen.png", 295, 640],
-  ["UCR Life Guide question and answer forum", "/assets/ulg/QAScreen.png", 295, 640],
-];
 
 const rmateScreenshots = [
   ["RMate social feed", "/assets/rmate/Social.png", 1242, 2688],
@@ -53,53 +43,6 @@ function Highlights({ items }) {
     <ul className="highlights">
       {items.map((item) => <li key={item}>{item}</li>)}
     </ul>
-  );
-}
-
-function ProjectActions({ project }) {
-  const repositoryUrl = `${githubUrl}/${project.repository}`;
-
-  return (
-    <div className="project-actions">
-      <Button asChild variant="outline" className="project-link">
-        <a href={repositoryUrl} aria-label={`${project.title} source code on GitHub`}>
-          <FaGithub aria-hidden="true" />
-          Source code
-        </a>
-      </Button>
-      {project.repository === "UCR-Life-Guide-App" && (
-        <>
-          <ProjectDialog
-            title="UCR Life Guide screenshots"
-            label="Screenshots"
-            icon={<FaRegImages aria-hidden="true" />}
-          >
-            <ScreenshotGallery screenshots={ucrScreenshots} />
-          </ProjectDialog>
-          <a className="text-link" href={`${repositoryUrl}#running-instructions`}>
-            Setup instructions
-          </a>
-        </>
-      )}
-      {project.repository === "Memory-Testing-System" && (
-        <ProjectDialog
-          title="Memory Testing System video demo"
-          label="Watch demo"
-          icon={<FaYoutube aria-hidden="true" />}
-        >
-          <iframe
-            className="video-demo"
-            title="Memory Testing System demonstration"
-            src="https://www.youtube-nocookie.com/embed/sZfo3Zdixi4"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowFullScreen
-          />
-          <a className="text-link" href="https://www.youtube.com/watch?v=sZfo3Zdixi4">
-            Watch on YouTube
-          </a>
-        </ProjectDialog>
-      )}
-    </div>
   );
 }
 
@@ -136,7 +79,6 @@ export default function Home() {
           <p className="role">Software Engineer &amp; Frontend Developer</p>
           <ul className="contact-details" aria-label="Contact information">
             <li>San Jose, CA</li>
-            <li><a href="tel:+14087107777">(408) 710-7777</a></li>
             <li><a href={`mailto:${email}`}>{email}</a></li>
           </ul>
           <p className="intro">
@@ -144,7 +86,7 @@ export default function Home() {
             perfect user interfaces for web and mobile applications.
           </p>
           <a
-            className="text-link"
+            className="resume-link"
             href="https://drive.google.com/file/d/15wxftaF5E8uDG2u3sid4O1tvwPS5SXnR/view?usp=sharing"
           >
             View resume (PDF)
@@ -162,7 +104,7 @@ export default function Home() {
         <section id="experience" aria-labelledby="experience-heading" tabIndex={-1}>
           <h2 id="experience-heading">Experience</h2>
           {portfolio.experience.map(({ title, employer, dates, highlights }) => (
-            <article key={employer}>
+            <article key={`${employer}:${title}:${dates}`}>
               <div className="experience-heading">
                 <div>
                   <h3>{title}</h3>
@@ -170,9 +112,9 @@ export default function Home() {
                 </div>
                 <p className="dates">{dates}</p>
               </div>
-              <Highlights items={highlights} />
+              {highlights?.length > 0 && <Highlights items={highlights} />}
               {employer === "MyCampusMate" && (
-                <div className="project-actions">
+                <div className="experience-actions">
                   <ProjectDialog
                     title="RMate screenshots"
                     label="RMate screenshots"
@@ -182,27 +124,6 @@ export default function Home() {
                   </ProjectDialog>
                 </div>
               )}
-            </article>
-          ))}
-        </section>
-
-        <section id="projects" aria-labelledby="projects-heading" tabIndex={-1}>
-          <h2 id="projects-heading">Projects</h2>
-          {portfolio.projects.map((project) => (
-            <article key={project.repository}>
-              <h3>{project.title}</h3>
-              <p className="subtitle">{project.type}</p>
-              <ul className="technology-list" aria-label="Technologies">
-                {project.technologies.map((technology) => (
-                  <li key={technology}>
-                    <Badge colorPalette="blue" variant="subtle" borderRadius="full">
-                      {technology}
-                    </Badge>
-                  </li>
-                ))}
-              </ul>
-              <Highlights items={project.highlights} />
-              <ProjectActions project={project} />
             </article>
           ))}
         </section>

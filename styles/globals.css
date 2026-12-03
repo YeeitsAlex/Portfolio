@@ -165,8 +165,7 @@ button:focus-visible {
 
 .contact-details,
 .social-links,
-.technology-list,
-.project-actions {
+.experience-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -197,22 +196,20 @@ button:focus-visible {
 }
 
 .contact-details a,
-.text-link,
-.social-links a,
-.project-link {
+.resume-link,
+.social-links a {
   color: var(--blue);
 }
 
 .contact-details a,
-.text-link {
+.resume-link {
   text-decoration: underline;
   text-underline-offset: 0.15em;
 }
 
 .contact-details a:hover,
-.text-link:hover,
-.social-links a:hover,
-.project-link:hover {
+.resume-link:hover,
+.social-links a:hover {
   color: var(--red);
 }
 
@@ -245,24 +242,12 @@ button:focus-visible {
   margin-top: 0.35rem;
 }
 
-.technology-list {
-  margin-top: 0.65rem;
-  gap: 0.4rem;
-}
-
-.project-actions {
+.experience-actions {
   margin-top: 0.9rem;
-  gap: 0.6rem;
 }
 
-.project-actions :is(a, button) {
+.experience-actions button {
   min-height: 44px;
-}
-
-.project-actions .text-link {
-  display: inline-flex;
-  align-items: center;
-  padding-inline: 0.4rem;
 }
 
 .project-button {
@@ -299,15 +284,6 @@ button:focus-visible {
   max-width: 14rem;
   height: auto;
   margin-inline: auto;
-}
-
-.video-demo {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  margin-bottom: 1rem;
-  border: 0;
-  background: #111;
 }
 
 @media (max-width: 47.99rem) {
