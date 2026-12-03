@@ -4,7 +4,7 @@ import { useRef, useState, useSyncExternalStore } from "react";
 import { FaBars, FaTimes } from "react-icons/fa";
 import headshot from "../public/assets/HeadshotPicture.png";
 
-const sections = ["About", "Experience", "Projects", "Skills"];
+const sections = ["About", "Experience", "Skills"];
 
 function subscribeToHash(update) {
   window.addEventListener("hashchange", update);
