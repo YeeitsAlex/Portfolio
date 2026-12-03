@@ -1,1145 +1,222 @@
+import { Badge, Button } from "@chakra-ui/react";
 import Head from "next/head";
+import { FaGithub, FaLinkedin, FaRegImages, FaYoutube } from "react-icons/fa";
+import PortfolioNav from "../components/PortfolioNav";
+import { ProjectDialog, ScreenshotGallery } from "../components/ProjectDialog";
+import portfolio from "../content/portfolio.json";
 
-import React, { useState } from "react";
-import Typing from "react-typing-animation";
-import NextImage from "next/image";
-import {
-  AspectRatio,
-  Box,
-  Heading,
-  Flex,
-  Text,
-  Button,
-  Stack,
-  List,
-  ListItem,
-  Image,
-  Img,
-  Link,
-  IconButton,
-  Menu,
-  MenuItem,
-  Collapse,
-  Container,
-  Divider,
-  Wrap,
-  WrapItem,
-  Center,
-  UnorderedList,
-  Tag,
-  TagLabel,
-  TagLeftIcon,
-  TagRightIcon,
-  Fade,
-  ScaleFade,
-  Slide,
-  SlideFade,
-  Modal,
-  useDisclosure,
-} from "@chakra-ui/react";
+const siteUrl = "https://www.alexanderyee.me/";
+const githubUrl = "https://github.com/YeeitsAlex";
+const linkedInUrl = "https://www.linkedin.com/in/yee-alexander/";
+const email = "yee.alexander1@gmail.com";
+const title = "Alexander Yee | Software Engineer Portfolio";
+const description =
+  "Alexander Yee is a software engineer in San Jose, California. Explore his front-end and mobile development experience, projects, and technical skills.";
+const socialImage = `${siteUrl}assets/HeadshotPicture.png`;
 
-import UlgModal from "../components/modals/ulgmodals";
-import EVidModal from "../components/modals/eVidmodal";
-import RMateModal from "../components/modals/rmatemodal";
-import UlgDemoModal from "../components/modals/ulgdemomodal";
-//Images
-import headshot from "../public/assets/HeadshotPicture.png";
+const profile = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  url: siteUrl,
+  name: title,
+  description,
+  mainEntity: {
+    "@type": "Person",
+    "@id": `${siteUrl}#alexander-yee`,
+    name: "Alexander Yee",
+    url: siteUrl,
+    jobTitle: "Software Engineer",
+    image: socialImage,
+    sameAs: [githubUrl, linkedInUrl],
+  },
+};
 
-// Icons
-import { HamburgerIcon } from "@chakra-ui/icons";
-import {
-  FaGithub,
-  FaReact,
-  FaRegImages,
-  FaAngular,
-  FaChartArea,
-  FaJava,
-} from "react-icons/fa";
-import { TiSocialLinkedinCircular } from "react-icons/ti";
-import { DiFirebase, DiNetbeans } from "react-icons/di";
-import { SiExpo, SiMongodb, SiPostgresql } from "react-icons/si";
-import { ImYoutube2 } from "react-icons/im";
-import head from "next/head";
+const ucrScreenshots = [
+  ["UCR Life Guide registration", "/assets/ulg/RegistrationPage.png", 295, 640],
+  ["UCR Life Guide login", "/assets/ulg/LoginPage.png", 295, 640],
+  ["UCR Life Guide home screen", "/assets/ulg/HomeScreen.png", 295, 640],
+  ["UCR Life Guide parking screen", "/assets/ulg/ParkingScreen.png", 295, 640],
+  ["UCR Life Guide post screen", "/assets/ulg/PostScreen.png", 295, 640],
+  ["UCR Life Guide question and answer forum", "/assets/ulg/QAScreen.png", 295, 640],
+];
 
-export default function Home(props) {
-  const { isOpen, onOpen, onClose } = useDisclosure();
-  const [show, setShow] = React.useState(false);
-  const [modal, setModal] = React.useState("");
-  const [link, setLink] = useState("about");
-  const [toPrint, setPrint] = React.useState("Software Engineer");
+const rmateScreenshots = [
+  ["RMate social feed", "/assets/rmate/Social.png", 1242, 2688],
+  ["RMate post detail", "/assets/rmate/post.png", 1242, 2688],
+  ["RMate post composer", "/assets/rmate/create.png", 1242, 2688],
+  ["RMate post options", "/assets/rmate/drop.png", 1242, 2688],
+  ["RMate user type selection", "/assets/rmate/type.png", 1242, 2688],
+];
 
-  const setDescription = () => {
-    if (toPrint === "Software Engineer") {
-      setPrint("Frontend Developer");
-    }
-    if (toPrint === "Frontend Developer") {
-      setPrint("Software Engineer");
-    }
-  };
-
-  const handleModal = (item) => {
-    setModal(item);
-  };
-
-  const getModal = () => {
-    if (modal === "ulg") {
-      return <UlgModal />;
-    }
-    if (modal === "rmate") {
-      return <RMateModal />;
-    }
-    if (modal === "evid") {
-      return <EVidModal />;
-    }
-    if (modal === "ulgdemo") {
-      return <UlgDemoModal />;
-    }
-  };
-
-  const handleClick = (item) => {
-    setLink(item);
-    setShow(false);
-  };
+function Highlights({ items }) {
   return (
-    <Stack as="main">
-      <Head>
-        <title>Alexander Yee | Portfolio</title>
-        <link rel="icon" href="/favicon.ico" />
-      </Head>
-      {/* <Navbar /> */}
+    <ul className="highlights">
+      {items.map((item) => <li key={item}>{item}</li>)}
+    </ul>
+  );
+}
 
-      <Stack as="div">
-        <Flex
-          as="nav"
-          margin="0"
-          padding={["2", "2", "0", "0", "0"]}
-          justify={["", "", "center", "center", "center"]}
-          bg="blue.800"
-          color="white"
-          height={["auto", "auto", "100%", "100%", "100%"]}
-          width={["100%", "100%", "200px", "280px", "280px"]}
-          position={["relative", "relative", "fixed", "fixed", "fixed"]}
-          overflow="hidden"
-          {...props}
-        >
-          <Flex
-            align={["center", "center", "center", "center", "center"]}
-            flexDirection={["column", "column", "column", "column", "column"]}
-            justify="center"
-            alignItems={["left", "left", "center", "center", "center"]}
+function ProjectActions({ project }) {
+  const repositoryUrl = `${githubUrl}/${project.repository}`;
+
+  return (
+    <div className="project-actions">
+      <Button asChild variant="outline" className="project-link">
+        <a href={repositoryUrl} aria-label={`${project.title} source code on GitHub`}>
+          <FaGithub aria-hidden="true" />
+          Source code
+        </a>
+      </Button>
+      {project.repository === "UCR-Life-Guide-App" && (
+        <>
+          <ProjectDialog
+            title="UCR Life Guide screenshots"
+            label="Screenshots"
+            icon={<FaRegImages aria-hidden="true" />}
           >
-            <Flex>
-              <Box
-                borderRadius="full"
-                // boxSize={["50px", "50px", "160px", "160px", "160px"]}
-                height={["50px", "50px", "200px", "200px", "200px"]}
-                width={["50px", "50px", "200px", "200px", "200px"]}
-                border="1px"
-                borderWidth={["3px", "3px", "7px", "7px", "7px"]}
-                borderColor="blue.700"
-                mb={["", "", "30px", "30px", "30px"]}
-                pos="relative"
-                overflow="hidden"
-              >
-                <NextImage
-                  src={headshot}
-                  layout="fill"
-                  objectFit="cover"
-                  quality={100}
-                  priority={true}
-                />
-              </Box>
-              {/* 
-              <Image
-                borderRadius="full"
-                boxSize={["50px", "50px", "160px", "160px", "160px"]}
-                border="1px"
-                borderWidth={["3px", "3px", "7px", "7px", "7px"]}
-                borderColor="blue.700"
-                src={headshot}
-                mb={["", "", "30px", "30px", "30px"]}
-                // alt="Alex Headshot"
-              /> */}
-              <Heading
-                display={["block", "block", "none", "none", "none"]}
-                alignSelf="center"
-                ml="10px"
-                fontFamily="SairaCondensed-SemiBold"
-                letterSpacing="1.5px"
-              >
-                Alexander Yee
-              </Heading>
-            </Flex>
-
-            {/* Displayed when menu open for smaller sizes */}
-            <Box display={["flex", "flex", "none", "none", "none"]}>
-              <Collapse in={show}>
-                <Link
-                  href="#about"
-                  variant={
-                    show === true && link === "about"
-                      ? "nav-open-press"
-                      : show === true
-                      ? "nav-open"
-                      : link === "about"
-                      ? "nav-link-pressed"
-                      : "nav-link"
-                  }
-                  onClick={() => handleClick("about")}
-                >
-                  ABOUT
-                </Link>
-                <Link
-                  href="#experience"
-                  variant={
-                    show === true && link === "experience"
-                      ? "nav-open-press"
-                      : show === true
-                      ? "nav-open"
-                      : link === "experience"
-                      ? "nav-link-pressed"
-                      : "nav-link"
-                  }
-                  onClick={() => handleClick("experience")}
-                >
-                  EXPERIENCE
-                </Link>
-                <Link
-                  href="#projects"
-                  variant={
-                    show === true && link === "projects"
-                      ? "nav-open-press"
-                      : show === true
-                      ? "nav-open"
-                      : link === "projects"
-                      ? "nav-link-pressed"
-                      : "nav-link"
-                  }
-                  onClick={() => handleClick("projects")}
-                >
-                  PROJECTS
-                </Link>
-                <Link
-                  href="#skills"
-                  variant={
-                    show === true && link === "skills"
-                      ? "nav-open-press"
-                      : show === true
-                      ? "nav-open"
-                      : link === "skills"
-                      ? "nav-link-pressed"
-                      : "nav-link"
-                  }
-                  onClick={() => handleClick("skills")}
-                >
-                  SKILLS
-                </Link>
-              </Collapse>
-            </Box>
-
-            {/* displayed when collapsed transition not needed  */}
-            <Flex
-              flexDirection={["column", "column", "column", "column", "column"]}
-              // justify={["", "", "center", "center", "center"]}
-              alignItems={["left", "left", "center", "center", "center"]}
-              // display={show === false ? "flex" : "none"}
-              display={["none", "none", "flex", "flex", "flex"]}
-            >
-              <Link
-                href="#about"
-                variant={link === "about" ? "nav-link-pressed" : "nav-link"}
-                onClick={() => handleClick("about")}
-              >
-                ABOUT
-              </Link>
-              <Link
-                href="#experience"
-                variant={
-                  link === "experience" ? "nav-link-pressed" : "nav-link"
-                }
-                onClick={() => handleClick("experience")}
-              >
-                EXPERIENCE
-              </Link>
-              <Link
-                href="#projects"
-                variant={link === "projects" ? "nav-link-pressed" : "nav-link"}
-                onClick={() => handleClick("projects")}
-              >
-                PROJECTS
-              </Link>
-              <Link
-                href="#skills"
-                variant={link === "skills" ? "nav-link-pressed" : "nav-link"}
-                onClick={() => handleClick("skills")}
-              >
-                SKILLS
-              </Link>
-            </Flex>
-          </Flex>
-
-          {/* </Box> */}
-          <IconButton
-            aria-label="Toggle Menu"
-            bg="blue.800"
-            borderColor="blue.600"
-            borderWidth="1px"
-            icon={<HamburgerIcon />}
-            display={["block", "block", "none", "none", "none"]}
-            position={["absolute", "absolute", "", "", ""]}
-            top={["3", "3", "", "", ""]}
-            right={["2", "2", "", "", ""]}
-            onClick={() => setShow(!show)}
-            _hover={{ color: "red.500" }}
+            <ScreenshotGallery screenshots={ucrScreenshots} />
+          </ProjectDialog>
+          <a className="text-link" href={`${repositoryUrl}#running-instructions`}>
+            Setup instructions
+          </a>
+        </>
+      )}
+      {project.repository === "Memory-Testing-System" && (
+        <ProjectDialog
+          title="Memory Testing System video demo"
+          label="Watch demo"
+          icon={<FaYoutube aria-hidden="true" />}
+        >
+          <iframe
+            className="video-demo"
+            title="Memory Testing System demonstration"
+            src="https://www.youtube-nocookie.com/embed/sZfo3Zdixi4"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowFullScreen
           />
-        </Flex>
-      </Stack>
+          <a className="text-link" href="https://www.youtube.com/watch?v=sZfo3Zdixi4">
+            Watch on YouTube
+          </a>
+        </ProjectDialog>
+      )}
+    </div>
+  );
+}
 
-      {/* Start Main */}
-      <Stack as="div" id="about">
-        <Flex
-          ml={["0px", "0px", "200px", "280px", "280px"]}
-          // padding="1px 16px"
-          height={{
-            base: "150%",
-            sm: "150%",
-            md: "100%",
-            lg: "100%",
-            xl: "100%",
-          }}
-          width={["100%", "100%", "auto", "auto", "auto"]}
-          flexDirection="column"
-          // justify="center"
-          // align="center"
-          position={[
-            "relative",
-            "relative",
-            "relative",
-            "relative",
-            "relative",
-          ]}
-        >
-          <List
-            spacing={100}
-            mt="100px"
-            //   display="flex"
-            //   flexDirection="column"
+export default function Home() {
+  return (
+    <>
+      <Head>
+        <title>{title}</title>
+        <meta name="description" content={description} />
+        <link rel="canonical" href={siteUrl} />
+        <link rel="icon" href="/favicon.ico" />
+        <meta property="og:type" content="profile" />
+        <meta property="og:site_name" content="Alexander Yee" />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={siteUrl} />
+        <meta property="og:image" content={socialImage} />
+        <meta property="og:image:width" content="1106" />
+        <meta property="og:image:height" content="1106" />
+        <meta property="og:image:alt" content="Portrait of Alexander Yee" />
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={socialImage} />
+        <meta name="twitter:image:alt" content="Portrait of Alexander Yee" />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(profile) }} />
+      </Head>
+
+      <PortfolioNav />
+
+      <main id="main" tabIndex={-1} className="portfolio">
+        <section className="about" id="about" aria-labelledby="name" tabIndex={-1}>
+          <h1 id="name">Alexander <span>Yee</span></h1>
+          <p className="role">Software Engineer &amp; Frontend Developer</p>
+          <ul className="contact-details" aria-label="Contact information">
+            <li>San Jose, CA</li>
+            <li><a href="tel:+14087107777">(408) 710-7777</a></li>
+            <li><a href={`mailto:${email}`}>{email}</a></li>
+          </ul>
+          <p className="intro">
+            I&apos;m an enthusiastic software engineer who loves creating pixel
+            perfect user interfaces for web and mobile applications.
+          </p>
+          <a
+            className="text-link"
+            href="https://drive.google.com/file/d/15wxftaF5E8uDG2u3sid4O1tvwPS5SXnR/view?usp=sharing"
           >
-            <ListItem
-              pb="100px"
-              height={["500px", "500px", "800px", "800px", "800px"]}
-            >
-              <Flex
-                width={["100%", "100%", "100%", "100%", "100%"]}
-                pl={["20px", "20px", "45px", "45px", "45px"]}
-                pr={["20px", "20px", "0px", "0px", "0px"]}
-                //   mt={["", "", "-30px", "-30px", "-30px"]}
-              >
-                <Flex
-                  flexDirection={[
-                    "column",
-                    "column",
-                    "column",
-                    "column",
-                    "column",
-                  ]}
-                  width="100%"
-                >
-                  <Container ml="-13px">
-                    <Box display="flex" flexDirection="row">
-                      <Text fontSize={["40px", "40px", "60px", "75px", "75px"]}>
-                        ALEXANDER
-                      </Text>
-                      <Text
-                        fontSize={["40px", "40px", "60px", "75px", "75px"]}
-                        ml="10px"
-                        color="blue.800"
-                      >
-                        YEE
-                      </Text>
-                    </Box>
-                  </Container>
-                  <Divider borderColor="red.500" />
-                  <Typing
-                    speed={30}
-                    loop={true}
-                    onFinishedTyping={() => {
-                      setDescription();
-                    }}
-                  >
-                    <Text
-                      fontSize={["22px", "22px", "26px", "32px", "32px"]}
-                      fontWeight="normal"
-                      letterSpacing="1px"
-                    >
-                      {toPrint}
-                    </Text>
-                    <Typing.Backspace count={20} delay={4000} />
-                  </Typing>
-                  <List display="flex">
-                    <ListItem
-                      fontSize={["12px", "15px", "20px", "25px", "25px"]}
-                      fontWeight="normal"
-                      fontFamily="SairaExtraCondensed-SemiBold"
-                      color="gray.500"
-                    >
-                      San Jose, CA
-                    </ListItem>
-                    <ListItem
-                      fontSize={["12px", "15px", "20px", "25px", "25px"]}
-                      fontWeight="normal"
-                      fontFamily="SairaExtraCondensed-SemiBold"
-                      px="5px"
-                      color="gray.500"
-                    >
-                      {"•"}
-                    </ListItem>
-                    <ListItem
-                      fontSize={["12px", "15px", "20px", "25px", "25px"]}
-                      fontWeight="normal"
-                      fontFamily="SairaExtraCondensed-SemiBold"
-                      color="gray.500"
-                    >
-                      (408)710-7777
-                    </ListItem>
-                    <ListItem
-                      fontSize={["12px", "15px", "20px", "25px", "25px"]}
-                      fontWeight="normal"
-                      fontFamily="SairaExtraCondensed-SemiBold"
-                      px="5px"
-                      color="gray.500"
-                    >
-                      {"•"}
-                    </ListItem>
-                    <ListItem
-                      fontSize={["12px", "15px", "20px", "25px", "25px"]}
-                      fontWeight="normal"
-                      fontFamily="SairaExtraCondensed-SemiBold"
-                      color="blue.800"
-                    >
-                      <Link
-                        href="mailto:yeeitsalexx@gmail.com"
-                        _hover={{
-                          color: "red.500",
-                          textDecoration: "underline",
-                        }}
-                      >
-                        YEE.ALEXANDER1@GMAIL.COM
-                      </Link>
-                    </ListItem>
-                  </List>
-                  <Box width={["100%", "100%", "80%", "80%", "80%"]}>
-                    <Text
-                      color="gray.500"
-                      fontSize={["10px", "10x", "15px", "18px", "18px"]}
-                      mt={["15px", "15px", "30px", "30px", "30px"]}
-                      mb={["", "", "30", "30px", "30px"]}
-                      fontFamily="OpenSans-Regular"
-                    >
-                      I'm an enthusiastic software engineer who loves creating
-                      pixel perfect user interfaces for web and mobile
-                      applications.
-                    </Text>
-                  </Box>
+            View resume (PDF)
+          </a>
+          <div className="social-links">
+            <a href={githubUrl} aria-label="Alexander Yee on GitHub">
+              <FaGithub aria-hidden="true" />
+            </a>
+            <a href={linkedInUrl} aria-label="Alexander Yee on LinkedIn">
+              <FaLinkedin aria-hidden="true" />
+            </a>
+          </div>
+        </section>
 
-                  <Link
-                    width={["45%", "45%", "50%", "18%", "30%"]}
-                    href="https://drive.google.com/file/d/15wxftaF5E8uDG2u3sid4O1tvwPS5SXnR/view?usp=sharing"
-                    _focus={{ borderColor: "white" }}
+        <section id="experience" aria-labelledby="experience-heading" tabIndex={-1}>
+          <h2 id="experience-heading">Experience</h2>
+          {portfolio.experience.map(({ title, employer, dates, highlights }) => (
+            <article key={employer}>
+              <div className="experience-heading">
+                <div>
+                  <h3>{title}</h3>
+                  <p className="subtitle">{employer}</p>
+                </div>
+                <p className="dates">{dates}</p>
+              </div>
+              <Highlights items={highlights} />
+              {employer === "MyCampusMate" && (
+                <div className="project-actions">
+                  <ProjectDialog
+                    title="RMate screenshots"
+                    label="RMate screenshots"
+                    icon={<FaRegImages aria-hidden="true" />}
                   >
-                    <Text
-                      mt="20px"
-                      // mb={["20px", "20px", "30px", "30px", "30px"]}
-                      fontSize={["10px", "10x", "18px", "18px", "18px"]}
-                      color="blue.800"
-                      _hover={{ color: "red.500" }}
-                      fontFamily="OpenSans-Regular"
-                      letterSpacing="0"
-                    >
-                      View Resume as PDF
-                    </Text>
-                  </Link>
-                  <Box mt="30px" display="flex" flexDirection="row">
-                    <Link href="https://github.com/YeeitsAlex">
-                      <IconButton
-                        _hover={{ color: "red.500" }}
-                        _active={{ border: "0" }}
-                        _focus={{ border: "0" }}
-                        bg="white"
-                        color="blue.700"
-                        borderRadius="fill"
-                        boxSize="50px"
-                        // mt={["7px", "7px", "0px", "0px", "0px"]}
-                        icon={<FaGithub size={"38px"} />}
-                      />
-                    </Link>
-                    <Link
-                      href="https://www.linkedin.com/in/yee-alexander/"
-                      ml="5px"
-                    >
-                      <IconButton
-                        borderRadius="fill"
-                        _hover={{ color: "red.500" }}
-                        _active={{ border: "0" }}
-                        _focus={{ border: "0" }}
-                        boxSize="50px"
-                        bg="white"
-                        color="blue.700"
-                        icon={<TiSocialLinkedinCircular size="52px" />}
-                      />
-                    </Link>
-                  </Box>
-                </Flex>
-              </Flex>
-            </ListItem>
-            <ListItem
-              id="experience"
-              height={["auto", "auto", "auto", "auto", "auto"]}
-            >
-              <Divider color={"gray.500"} />
-              <Box pl={["20px", "20px", "45px", "45px", "45px"]} pr="20px">
-                <Text variant="title">Experience</Text>
-                <Box display="flex" justifyContent="space-between">
-                  <Box display="flex" flexDirection="row">
-                    <Text variant="header">Software Engineer</Text>
-                    {/* <Link onClick={onOpen} pl="7px">
-                      <IconButton
-                        _hover={{ color: "red.500" }}
-                        _active={{ border: "0" }}
-                        _focus={{ border: "0" }}
-                        bg="blue.700"
-                        borderRadius="full"
-                        color="white"
-                        onClick={() => {
-                          handleModal("rmate");
-                        }}
-                        icon={<FaRegImages size={"26px"} />}
-                      />
-                    </Link> */}
-                  </Box>
+                    <ScreenshotGallery screenshots={rmateScreenshots} />
+                  </ProjectDialog>
+                </div>
+              )}
+            </article>
+          ))}
+        </section>
 
-                  <Text variant="sans"> January 2021 - Present </Text>
-                </Box>
-                <Text variant="subHeader">Stream Engine</Text>
-                <UnorderedList
-                  fontFamily="OpenSans-Regular"
-                  pl="25px"
-                  pt="7px"
-                  color="gray.500"
-                  fontSize={["10px", "10px", "16px", "16px", "16px"]}
-                  pr={["0px", "0px", "100px", "200px", "200px"]}
-                  spacing={3}
-                >
-                  <ListItem>
-                    Designed client and customer facing single-page web
-                    applications from end-to-end using React (Next.js) and
-                    TypeScript
-                  </ListItem>
-                  <ListItem>
-                    Identified defects and provided solutions with user
-                    experience to product managers and UI designers, improving
-                    customer interaction rate by 50%
-                  </ListItem>
-                  <ListItem>
-                    Productionalized Figma designs using NPM libraries and
-                    Chakra-UI to create 20+ reusable custom components
-                  </ListItem>
-                  <ListItem>
-                    Organized/Executed RESTful APIs with Redux-toolkit to manage
-                    large sets of JSON data to implement core features across
-                    the web application
-                  </ListItem>
-                  <ListItem>
-                    Architected and developed frontend code foundation for SPA
-                    alpha product creating more than 30 responsive pages
-                  </ListItem>
-                </UnorderedList>
-                <Box display="flex" justifyContent="space-between" pt="20px">
-                  <Box display="flex" flexDirection="row">
-                    <Text variant="header">Frontend Developer</Text>
-                    <Link onClick={onOpen} pl="7px">
-                      <IconButton
-                        _hover={{ color: "red.500" }}
-                        _active={{ border: "0" }}
-                        _focus={{ border: "0" }}
-                        bg="blue.700"
-                        borderRadius="full"
-                        color="white"
-                        onClick={() => {
-                          handleModal("rmate");
-                        }}
-                        icon={<FaRegImages size={"26px"} />}
-                      />
-                    </Link>
-                  </Box>
+        <section id="projects" aria-labelledby="projects-heading" tabIndex={-1}>
+          <h2 id="projects-heading">Projects</h2>
+          {portfolio.projects.map((project) => (
+            <article key={project.repository}>
+              <h3>{project.title}</h3>
+              <p className="subtitle">{project.type}</p>
+              <ul className="technology-list" aria-label="Technologies">
+                {project.technologies.map((technology) => (
+                  <li key={technology}>
+                    <Badge colorPalette="blue" variant="subtle" borderRadius="full">
+                      {technology}
+                    </Badge>
+                  </li>
+                ))}
+              </ul>
+              <Highlights items={project.highlights} />
+              <ProjectActions project={project} />
+            </article>
+          ))}
+        </section>
 
-                  <Text variant="sans"> July 2020 - January 2021</Text>
-                </Box>
-                <Text variant="subHeader">MyCampusMate</Text>
-                <UnorderedList
-                  fontFamily="OpenSans-Regular"
-                  pl="25px"
-                  pt="7px"
-                  color="gray.500"
-                  fontSize={["10px", "10px", "16px", "16px", "16px"]}
-                  pr={["0px", "0px", "100px", "200px", "200px"]}
-                  spacing={3}
-                >
-                  <ListItem>
-                    Built, tested and shipped user facing code for RMate
-                    iOS/Android mobile application using React-Native and
-                    JavaScript
-                  </ListItem>
-                  <ListItem>
-                    Build scalable and maintainable code to implement new,
-                    customer-facing features to increase user connectivity by
-                    creating a social feed and the ability for users to create
-                    posts and manage profile pages
-                  </ListItem>
-                  <ListItem>
-                    Worked with backend team to design and integrate RESTful
-                    APIs to new and existing components using Redux to call
-                    Heroku endpoints in order to send and fetch JSON data
-                  </ListItem>
-                  <ListItem>
-                    Maintained proper documentation and bug reports throughout
-                    the software development life cycle while using git for
-                    version control
-                  </ListItem>
-                  <ListItem>
-                    Created extensive unit and regression tests before deploying
-                    updates to the App Store using AppCenter
-                  </ListItem>
-                </UnorderedList>
-              </Box>
-            </ListItem>
-            <ListItem
-              id="projects"
-              height={["auto", "auto", "auto", "auto", "auto"]}
-            >
-              <Divider color={"gray.500"} />
-              <Box pl={["20px", "20px", "45px", "45px", "45px"]} pr="20px">
-                <Box>
-                  <Text variant="title">Projects</Text>
-                  <Text variant="header">UCR Life Guide</Text>
-                  <Text variant="subHeader">Mobile Application</Text>
-                </Box>
-                <Box>
-                  <Tag
-                    mr="5px"
-                    borderRadius="full"
-                    bg="cyan.300"
-                    pr="10px"
-                    size="sm"
-                  >
-                    <FaReact />
-                    <TagLabel ml="3px">React-Native</TagLabel>
-                  </Tag>
-                  <Tag
-                    mr="5px"
-                    borderRadius="full"
-                    bg="yellow.300"
-                    pr="10px"
-                    size="sm"
-                  >
-                    <DiFirebase size="20px" />
-                    <TagLabel ml="3px">Firebase</TagLabel>
-                  </Tag>
-                  <Tag
-                    mr="5px"
-                    borderRadius="full"
-                    bg="black"
-                    pr="10px"
-                    size="sm"
-                  >
-                    <SiExpo color="white" size="12px" />
-                    {/* <Text variant="subHeader">MyCampusMate</Text> */}
-                    <TagLabel ml="3px" color="white">
-                      Expo
-                    </TagLabel>
-                  </Tag>
-                </Box>
-                <Box
-                  mt={["", "", "", "7px", "7px"]}
-                  display="flex"
-                  flexDir="row"
-                >
-                  <Link
-                    href="https://github.com/YeeitsAlex/UCR-Life-Guide-App"
-                    mr="3px"
-                  >
-                    <IconButton
-                      _hover={{ color: "red.500" }}
-                      _active={{ border: "0" }}
-                      _focus={{ border: "0" }}
-                      bg="white"
-                      color="blue.700"
-                      icon={<FaGithub size={"38px"} />}
-                    />
-                  </Link>
-                  <Link onClick={onOpen} mr="3px">
-                    <IconButton
-                      _hover={{ color: "red.500" }}
-                      _active={{ border: "0" }}
-                      _focus={{ border: "0" }}
-                      bg="blue.700"
-                      borderRadius="full"
-                      color="white"
-                      onClick={() => {
-                        handleModal("ulg");
-                      }}
-                      icon={<FaRegImages size={"26px"} />}
-                    />
-                  </Link>
-                  <Link onClick={onOpen} align="middle">
-                    <Text
-                      _hover={{ color: "red.500" }}
-                      _active={{ border: "0" }}
-                      _focus={{ border: "0" }}
-                      bg="blue.700"
-                      borderRadius="full"
-                      alignSelf="center"
-                      height="40px"
-                      width="40px"
-                      color="white"
-                      fontWeight="bold"
-                      pt="8px"
-                      fontSize="16px"
-                      letterSpacing="0.5px"
-                      onClick={() => {
-                        handleModal("ulgdemo");
-                      }}
-                      // icon={<FaRegImages size={"26px"} />}
-                    >
-                      Demo
-                    </Text>
-                  </Link>
-                </Box>
-                <UnorderedList
-                  fontFamily="OpenSans-Regular"
-                  pl="25px"
-                  pt="7px"
-                  color="gray.500"
-                  fontSize={["10px", "10px", "16px", "16px", "16px"]}
-                  pr={["0px", "0px", "100px", "200px", "200px"]}
-                  spacing={3}
-                >
-                  <ListItem>
-                    Designed user interface using Adobe XD to create wireframes.
-                  </ListItem>
-                  <ListItem>
-                    Utilized firebase features such as user authentication, to
-                    be able to register users, and cloud firestore to store and
-                    manage relevant data synchronously/asynchronously
-                  </ListItem>
-                  <ListItem>
-                    Implemented mobile application using React-Native for the
-                    front-end connected to firebase database for the back-end
-                  </ListItem>
-                </UnorderedList>
-              </Box>
-              <Box
-                pl={["20px", "20px", "45px", "45px", "45px"]}
-                pr="20px"
-                mt={["", "", "", "", "20px"]}
-              >
-                <Box>
-                  <Text variant="header">
-                    Mapradish Visualization Interface
-                  </Text>
-                  <Text variant="subHeader">Web Application</Text>
-                </Box>
-                <Box>
-                  <Tag
-                    mr="5px"
-                    borderRadius="full"
-                    bg="red.500"
-                    color="white"
-                    pr="10px"
-                    size="sm"
-                  >
-                    <FaAngular />
-                    {/* <Text variant="subHeader">MyCampusMate</Text> */}
-                    <TagLabel ml="3px">Angular</TagLabel>
-                  </Tag>
-                  <Tag
-                    mr="5px"
-                    borderRadius="full"
-                    bg="purple.300"
-                    pr="10px"
-                    size="sm"
-                    color="white"
-                  >
-                    <FaChartArea size="12px" />
-                    <TagLabel ml="3px">Highcharts</TagLabel>
-                  </Tag>
-                  <Tag
-                    mr="5px"
-                    borderRadius="full"
-                    bg="green.300"
-                    pr="10px"
-                    size="sm"
-                  >
-                    <SiMongodb color="white" size="12px" />
-                    <TagLabel ml="3px" color="white">
-                      MongooseDB
-                    </TagLabel>
-                  </Tag>
-                </Box>
-                <Box mt={["", "", "", "7px", "7px"]}>
-                  <Link
-                    href="https://github.com/YeeitsAlex/final-project-updog"
-                    mr="3px"
-                  >
-                    <IconButton
-                      _hover={{ color: "red.500" }}
-                      _active={{ border: "0" }}
-                      _focus={{ border: "0" }}
-                      bg="white"
-                      color="blue.700"
-                      icon={<FaGithub size={"38px"} />}
-                    />
-                  </Link>
-                </Box>
-                <UnorderedList
-                  fontFamily="OpenSans-Regular"
-                  pl="25px"
-                  pt="7px"
-                  color="gray.500"
-                  fontSize={["10px", "10px", "16px", "16px", "16px"]}
-                  pr={["0px", "0px", "100px", "200px", "200px"]}
-                  spacing={3}
-                >
-                  <ListItem>
-                    MEAN stack web application delivered for a company (Sarcix)
-                    based out of the University of Southern California
-                  </ListItem>
-                  <ListItem>
-                    Led UI/UX design and responsible for creating and mantaining
-                    front-end applications using Angular 8, SCSS and TypeScript
-                  </ListItem>
-                  <ListItem>
-                    Software loads mapped curricular data from the database and
-                    allows for visualization through a large heatmap using the
-                    Highcharts API
-                  </ListItem>
-                </UnorderedList>
-              </Box>
-              <Box
-                pl={["20px", "20px", "45px", "45px", "45px"]}
-                pr="20px"
-                mt={["", "", "", "", "20px"]}
-              >
-                <Box>
-                  <Text variant="header">Flight Management Database</Text>
-                  <Text variant="subHeader">Netbeans Computer Application</Text>
-                </Box>
-                <Box>
-                  <Tag
-                    mr="5px"
-                    borderRadius="full"
-                    bg="blue.200"
-                    pr="10px"
-                    size="sm"
-                  >
-                    <SiPostgresql />
-                    <TagLabel ml="3px">Postgres</TagLabel>
-                  </Tag>
-                  <Tag
-                    mr="5px"
-                    borderRadius="full"
-                    bg="orange.300"
-                    pr="10px"
-                    size="sm"
-                    color="white"
-                  >
-                    <FaJava size="12px" />
-                    <TagLabel ml="3px">Java</TagLabel>
-                  </Tag>
-                  <Tag
-                    mr="5px"
-                    borderRadius="full"
-                    bg="green.300"
-                    pr="10px"
-                    size="sm"
-                    color="black"
-                  >
-                    <DiNetbeans size="12px" />
-                    {/* <Text variant="subHeader">MyCampusMate</Text> */}
-                    <TagLabel ml="3px">Netbeans</TagLabel>
-                  </Tag>
-                </Box>
-                <Box mt={["", "", "", "7px", "7px"]}>
-                  <Link
-                    href="https://github.com/YeeitsAlex/Flight-Management-Database"
-                    mr="3px"
-                  >
-                    <IconButton
-                      _hover={{ color: "red.500" }}
-                      _active={{ border: "0" }}
-                      _focus={{ border: "0" }}
-                      bg="white"
-                      color="blue.700"
-                      icon={<FaGithub size={"38px"} />}
-                    />
-                  </Link>
-                </Box>
-                <UnorderedList
-                  fontFamily="OpenSans-Regular"
-                  pl="25px"
-                  pt="7px"
-                  color="gray.500"
-                  fontSize={["10px", "10px", "16px", "16px", "16px"]}
-                  pr={["0px", "0px", "100px", "200px", "200px"]}
-                  spacing={3}
-                >
-                  <ListItem>
-                    Incorporated Java and PostgresSQL to apply complex queries
-                    using joins, grouping, triggers and aggregation
-                  </ListItem>
-                  <ListItem>
-                    Design and use triggers to automatically generate unique
-                    primary keys in the database
-                  </ListItem>
-                  <ListItem>
-                    Led design and implementation to create and easy-to-use
-                    graphical user interface, using the Java Swing Library and
-                    Netbeans
-                  </ListItem>
-                </UnorderedList>
-              </Box>
-              <Box
-                pl={["20px", "20px", "45px", "45px", "45px"]}
-                pr="20px"
-                mt={["", "", "", "", "20px"]}
-              >
-                <Box>
-                  <Text variant="header">Memory Testing System</Text>
-                  <Text variant="subHeader">Embedded System</Text>
-                </Box>
-                <Box>
-                  <Tag
-                    mr="5px"
-                    borderRadius="full"
-                    bg="black"
-                    pr="10px"
-                    size="sm"
-                    color="white"
-                  >
-                    <TagLabel ml="3px">C/Embedded C</TagLabel>
-                  </Tag>
-                  <Tag
-                    mr="5px"
-                    borderRadius="full"
-                    bg="red.500"
-                    pr="10px"
-                    size="sm"
-                    color="white"
-                  >
-                    <TagLabel ml="3px">Atmel Studio</TagLabel>
-                  </Tag>
-                </Box>
-                <Box mt={["", "", "", "7px", "7px"]}>
-                  <Link
-                    href="https://github.com/YeeitsAlex/Memory-Testing-System"
-                    mr="3px"
-                  >
-                    <IconButton
-                      _hover={{ color: "red.500" }}
-                      _active={{ border: "0" }}
-                      _focus={{ border: "0" }}
-                      bg="white"
-                      color="blue.700"
-                      icon={<FaGithub size={"38px"} />}
-                    />
-                  </Link>
-                  <Link onClick={onOpen} mr="3px">
-                    <IconButton
-                      _hover={{ color: "red.500" }}
-                      _active={{ border: "0" }}
-                      _focus={{ border: "0" }}
-                      bg="blue.700"
-                      borderRadius="full"
-                      color="white"
-                      onClick={() => {
-                        handleModal("evid");
-                      }}
-                      icon={<ImYoutube2 size={"30px"} />}
-                    />
-                  </Link>
-                </Box>
-                <UnorderedList
-                  fontFamily="OpenSans-Regular"
-                  pl="25px"
-                  pt="7px"
-                  color="gray.500"
-                  fontSize={["10px", "10px", "16px", "16px", "16px"]}
-                  pr={["0px", "0px", "100px", "200px", "200px"]}
-                  spacing={3}
-                >
-                  <ListItem>
-                    Created a single level memory testing game using C
-                    programming language on an ATMega1284 embedded system
-                  </ListItem>
-                  <ListItem>
-                    Setup and programmed hardware such as a joystick for
-                    multi-directional control, 8x8 LED matrix and speaker for
-                    user interaction
-                  </ListItem>
-                  <ListItem>
-                    Implemented an 8-bit sound frequency array and mapped
-                    frequencies to cells on LED Matrix
-                  </ListItem>
-                </UnorderedList>
-              </Box>
-            </ListItem>
-            <ListItem
-              id="skills"
-              height={["800px", "800px", "800px", "1000px", "1000px"]}
-            >
-              <Divider color={"gray.500"} />
-              <Box pl={["20px", "20px", "45px", "45px", "45px"]} pr="20px">
-                <Text variant="title">Skills</Text>
-                <Box display="flex">
-                  <Text variant="header">Programming Languages:</Text>
-                </Box>
-                <Box
-                  fontFamily="OpenSans-Regular"
-                  pt="7px"
-                  color="gray.500"
-                  fontSize={["10px", "10px", "18px", "18px", "18px"]}
-                  pr={["0px", "0px", "100px", "200px", "200px"]}
-                  ml="15px"
-                  display="flex"
-                  flexWrap="wrap"
-                >
-                  <Text variant="skill">JavaScript,</Text>
-                  <Text variant="skill">HTML5,</Text>
-                  <Text variant="skill">CSS3,</Text>
-                  <Text variant="skill">C++,</Text>
-                  <Text variant="skill">Python</Text>
-                  <Text></Text>
-                </Box>
-                <Box display="flex" mt="20px">
-                  <Text variant="header">Databases:</Text>
-                </Box>
-                <Box
-                  fontFamily="OpenSans-Regular"
-                  pt="7px"
-                  color="gray.500"
-                  fontSize={["10px", "10px", "18px", "18px", "18px"]}
-                  pr={["0px", "0px", "100px", "200px", "200px"]}
-                  ml="15px"
-                  display="flex"
-                  flexWrap="wrap"
-                >
-                  <Text variant="skill">PostgresSQL,</Text>
-                  <Text variant="skill">Firebase</Text>
-                  <Text></Text>
-                </Box>
-                <Box display="flex" mt="20px">
-                  <Text variant="header">Frameworks:</Text>
-                </Box>
-                <Box
-                  fontFamily="OpenSans-Regular"
-                  pt="7px"
-                  color="gray.500"
-                  fontSize={["10px", "10px", "18px", "18px", "18px"]}
-                  pr={["0px", "0px", "100px", "200px", "200px"]}
-                  ml="15px"
-                  display="flex"
-                  flexWrap="wrap"
-                >
-                  <Text variant="skill">React,</Text>
-                  <Text variant="skill">React-Native,</Text>
-                  <Text variant="skill">Next.Js,</Text>
-                  <Text variant="skill">Chakra-UI,</Text>
-                  <Text variant="skill">Bootstrap,</Text>
-                  <Text variant="skill">Angular</Text>
-                  <Text></Text>
-                </Box>
-                <Box display="flex" mt="20px">
-                  <Text variant="header">Tools and Technologies:</Text>
-                </Box>
-                <Box
-                  fontFamily="OpenSans-Regular"
-                  pt="7px"
-                  color="gray.500"
-                  fontSize={["10px", "10px", "18px", "18px", "18px"]}
-                  pr={["0px", "0px", "100px", "200px", "200px"]}
-                  ml="15px"
-                  display="flex"
-                  flexWrap="wrap"
-                >
-                  <Text variant="skill">Redux/Redux-Toolkit,</Text>
-                  <Text variant="skill">Git,</Text>
-                  <Text variant="skill">Bitbucket,</Text>
-                  <Text variant="skill">Visual Studio Code,</Text>
-                  <Text variant="skill">NPM,</Text>
-                  <Text variant="skill">Figma,</Text>
-                  <Text variant="skill">Google Test Framework,</Text>
-                  <Text variant="skill">Postman,</Text>
-                  <Text variant="skill">Heroku,</Text>
-                  <Text variant="skill">RESTful APIs</Text>
-                </Box>
-                <Box display="flex" mt="20px">
-                  <Text variant="header">Concepts:</Text>
-                </Box>
-                <Box
-                  fontFamily="OpenSans-Regular"
-                  pt="7px"
-                  color="gray.500"
-                  fontSize={["10px", "10px", "18px", "18px", "18px"]}
-                  pr={["0px", "0px", "100px", "200px", "200px"]}
-                  ml="15px"
-                  display="flex"
-                  flexWrap="wrap"
-                >
-                  <Text variant="skill">Object-Oriented Programming,</Text>
-                  <Text variant="skill">Data Structures and Algorithms,</Text>
-                  <Text variant="skill">Design Patterns,</Text>
-                  <Text variant="skill">Software Testing,</Text>
-                  <Text variant="skill">Agile/Scrum,</Text>
-                  <Text variant="skill">Technical Communications</Text>
-                </Box>
-                <Box display="flex" mt="20px">
-                  <Text variant="header">Soft Skills:</Text>
-                </Box>
-                <Box
-                  fontFamily="OpenSans-Regular"
-                  pt="7px"
-                  color="gray.500"
-                  fontSize={["10px", "10px", "18px", "18px", "18px"]}
-                  pr={["0px", "0px", "100px", "200px", "200px"]}
-                  ml="15px"
-                  display="flex"
-                  flexWrap="wrap"
-                >
-                  <Text variant="skill">Leadership,</Text>
-                  <Text variant="skill">
-                    Effective Writing and Communication,
-                  </Text>
-                  <Text variant="skill">Time Management,</Text>
-                  <Text variant="skill">Teamwork,</Text>
-                  <Text variant="skill">Critical Thinking,</Text>
-                  <Text variant="skill">Problem Solving</Text>
-                  <Text></Text>
-                </Box>
-              </Box>
-            </ListItem>
-          </List>
-        </Flex>
-      </Stack>
-      {/* end <Main /> */}
-      <Modal
-        isOpen={isOpen}
-        onClose={onClose}
-        scrollBehavior="inside"
-        size="full"
-        motionPreset="slideInRight"
-      >
-        {getModal()}
-      </Modal>
-    </Stack>
+        <section id="skills" aria-labelledby="skills-heading" tabIndex={-1}>
+          <h2 id="skills-heading">Skills</h2>
+          {Object.entries(portfolio.skills).map(([category, skills]) => (
+            <div key={category} className="skill-group">
+              <h3>{category}</h3>
+              <p>{skills.join(", ")}</p>
+            </div>
+          ))}
+        </section>
+      </main>
+    </>
   );
 }

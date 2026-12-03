@@ -1,16 +1,11 @@
-import "../styles/globals.css";
-import { ChakraProvider, CSSReset, Global } from "@chakra-ui/react";
-import customTheme from "../themes/theme";
+import { ChakraProvider, defaultSystem } from "@chakra-ui/react";
 import "../styles/fonts.css";
-import "babel-polyfill";
+import "../styles/globals.css";
 
-function MyApp({ Component, pageProps }) {
+export default function App({ Component, pageProps }) {
   return (
-    <ChakraProvider theme={customTheme}>
-      <CSSReset />
+    <ChakraProvider value={defaultSystem}>
       <Component {...pageProps} />
     </ChakraProvider>
   );
 }
-
-export default MyApp;
